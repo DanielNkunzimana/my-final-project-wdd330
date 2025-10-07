@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Recipe Finder + Nutrition Checker</title>
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@300;400;600&family=Poppins:wght@600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="src/css/styles.css">
+  <link rel="icon" href="favicon.png">
+</head>
+<body>
+  <header class="app-header">
+    <div class="brand">
+      <img src="favicon.jpg" alt="app icon" class="brand-icon">
+      <h1>Recipe Finder</h1>
+    </div>
+
+    <div class="search-area">
+      <input id="ingredient-input" type="text" placeholder="Enter ingredients (comma separated) or cuisine..." aria-label="Search recipes" autocomplete="off" />
+      <div id="suggestions" class="suggestions hidden"></div>
+      <button id="search-btn" class="btn-primary">Search</button>
+    </div>
+
+    <div class="header-actions">
+      <button id="favorites-btn" class="icon-btn" title="Favorites">❤</button>
+      <button id="shopping-btn" class="icon-btn" title="Shopping List">🛒</button>
+      <button id="mealplan-btn" class="icon-btn" title="Generate Meal Plan">📅</button>
+    </div>
+  </header>
+
+  <main id="main" class="container">
+    <aside id="filters" class="filters">
+      <h3>Filters</h3>
+      <label><input type="checkbox" id="filter-vegetarian"> Vegetarian</label>
+      <label><input type="checkbox" id="filter-vegan"> Vegan</label>
+      <label><input type="checkbox" id="filter-glutenfree"> Gluten Free</label>
+      <label><input type="checkbox" id="filter-keto"> Keto</label>
+
+      <h4>Cuisine</h4>
+      <select id="cuisine-select">
+        <option value="">Any</option>
+        <option>Italian</option>
+        <option>Mexican</option>
+        <option>Indian</option>
+        <option>Chinese</option>
+        <option>American</option>
+      </select>
+    </aside>
+
+    <section id="content" class="content">
+      <div id="recipe-list" class="recipe-list"></div>
+      <div id="recipe-detail" class="recipe-detail hidden"></div>
+      <div id="favorites-panel" class="panel hidden"></div>
+      <div id="shopping-panel" class="panel hidden"></div>
+      <div id="mealplan-panel" class="panel hidden"></div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>Made with <span class="heart">❤</span> • Color: #4CAF50 / #FF9800</p>
+  </footer>
+
+  <script type="module" src="src/js/app.js"></script>
+</body>
+</html>

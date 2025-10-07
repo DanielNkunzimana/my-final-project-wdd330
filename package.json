@@ -1,0 +1,26 @@
+{
+  "name": "my-final-project-wdd330",
+  "version": "1.0.0",
+  "description": "Recipe Finder + Nutrition Checker (vanilla JS)",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "start": "npx http-server -c-1 -p 8080"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/DanielNkunzimana/my-final-project-wdd330.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/DanielNkunzimana/my-final-project-wdd330/issues"
+  },
+  "devDependencies": {
+    "http-server": "^14.1.1"
+  },
+  "homepage": "https://github.com/DanielNkunzimana/my-final-project-wdd330#readme"
+  
+}
