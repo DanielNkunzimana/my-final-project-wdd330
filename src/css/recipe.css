@@ -1,0 +1,49 @@
+/* src/css/recipe.css */
+
+/* --- Recipe detail styles (moved from styles.css) --- */
+
+.recipe-detail{
+    background:var(--card-bg);
+    padding:1rem;
+    border-radius:8px;
+    box-shadow:0 8px 28px rgba(0,0,0,.06);
+}
+
+/* Styling for elements inside the recipe-detail view */
+.recipe-detail h2 { 
+    margin-top: 0; 
+}
+.recipe-detail img { 
+    margin-bottom: 1rem; 
+}
+.recipe-detail #ingredients-list { 
+    list-style: disc; 
+    padding-left: 1.5rem; 
+    margin-top: 0.5rem;
+}
+.recipe-detail #instructions { 
+    line-height: 1.6; 
+    margin-top: 0.5rem;
+}
+.recipe-detail ol, .recipe-detail ul { 
+    margin-top: 0.5rem; 
+    padding-left: 1.5rem;
+}
+
+/* Override .btn-primary default for the white card background */
+/*.recipe-detail .btn-primary {
+    /* Use the general style defined in the new base .btn-primary */
+    /* No need to define background/color here if base .btn-primary works */
+/*}
+
+/* Panels used inside recipe detail */
+.panel{
+    background:var(--card-bg);
+    padding:1rem;
+    border-radius:8px;
+    box-shadow:0 8px 28px rgba(0,0,0,.06);
+}
+
+.hidden{
+    display:none
+}

@@ -1,0 +1,5 @@
+export default {
+  SPOONACULAR_API_KEY: '55a952db824e449babb50dc14620d0c1',
+  EDAMAM_APP_ID: '17bd47e0',
+  EDAMAM_APP_KEY: '126dbead387c8b6de533afbb81069d44'
+}

@@ -1,46 +1,52 @@
-// storage.js — localStorage helpers and keys
-const KEYS = {
-  FAVORITES: 'rn_favorites',
-  SHOPPING: 'rn_shopping',
-  HISTORY: 'rn_search_history'
+// ui.js — basic DOM helpers
+
+// Shortcut to select elements
+export const el = (selector) => document.querySelector(selector);
+
+// Add event listeners easily
+export const on = (element, event, handler) => {
+  if (!element) return;
+  element.addEventListener(event, handler);
 };
 
-export function load(key) {
-  try {
-    const raw = localStorage.getItem(key);
-    return raw ? JSON.parse(raw) : null;
-  } catch (e) {
-    console.warn('storage load error', e);
-    return null;
+// Show / hide helpers
+export const show = (element) => {
+  if (element) element.style.display = '';
+};
+
+export const hide = (element) => {
+  if (element) element.style.display = 'none';
+};
+
+export const clearChildren = (element) => {
+  if (!element) return;
+  while (element.firstChild) {
+    element.removeChild(element.firstChild);
   }
-}
-export function save(key, value) {
-  try {
-    localStorage.setItem(key, JSON.stringify(value));
-    return true;
-  } catch (e) {
-    console.warn('storage save error', e);
-    return false;
-  }
-}
+};
 
-export function loadFavorites() {
-  return load(KEYS.FAVORITES) || [];
-}
-export function saveFavorites(list) {
-  return save(KEYS.FAVORITES, list);
-}
+// import { toggleFavorite } from './favorites.js';
 
-export function loadShopping() {
-  return load(KEYS.SHOPPING) || [];
-}
-export function saveShopping(list) {
-  return save(KEYS.SHOPPING, list);
-}
 
-export function loadHistory() {
-  return load(KEYS.HISTORY) || [];
-}
-export function saveHistory(list) {
-  return save(KEYS.HISTORY, list);
-}
+// inside renderRecipeCard()
+export const renderRecipeCard = (recipe) => {
+  const card = document.createElement('div');
+  card.className = 'recipe-card';
+  card.innerHTML = `
+    <img src="${recipe.image || './assets/placeholder.jpg'}" alt="${recipe.title}">
+    <h3>${recipe.title}</h3>
+    <button class="fav-btn" title="Add to Favorites">❤️</button>
+  `;
+
+  const favBtn = card.querySelector('.fav-btn');
+  favBtn.addEventListener('click', (e) => {
+    e.stopPropagation();
+    const added = toggleFavorite(recipe);
+    favBtn.textContent = added ? '💖' : '❤️';
+  });
+
+  card.addEventListener('click', () => {
+    window.location.href = `recipe.html?id=${recipe.id}`;
+  });
+  return card;
+};
